@@ -1,0 +1,35 @@
+class BankAccount:
+     def __init__(self, name, balance, overdraft):
+         self.name = name
+         self.__balance = balance
+         self.__overdraft = overdraft
+         
+     def getBalance(self):
+         return self.__balance
+         
+     def getOverdraft(self):
+         return self.__overdraft
+     def getName(self):
+         return self.name
+     
+     def deposit(self, amount):
+         self.__balance += amount
+         print(f'{self.name} your account has been topped with +R{amount}, current balance: R{self.__balance}')
+         
+     def withdraw(self, amount):
+         if self.__overdraft >self.__balance and self.__balance<=0:
+             self.__overdraft -= amount
+         else:
+             self.__balance -= amount
+         return self.__balance
+         
+     def transfer(self, bank_acc, amount):
+         bank_acc.deposit(amount)
+         self.withdraw(amount)
+         print(f'{self.name} - R{amount} has been sent to {bank_acc.getName()}, current balance: {self.__balance}')
+         
+ussy = BankAccount('Usanda', 10000, 700)
+zandi = BankAccount('Zandisiwe', 5000, 400)
+ussy.transfer(zandi, 6000)
+
+    
