@@ -1,0 +1,36 @@
+class Robot:
+    def __init__(self, name):
+        self.name = name
+        self.languages = {
+         'Isixhosa': {
+             'greet': 'Molo, Ungubani igama lakho?',
+             'respond': f'Igama lam ngu {self.name}, ngubani elakho?'
+         },
+         'English': {
+             'greet': 'Hello what\'s your name?',
+             'respond': f'My name is {self.name} what\'s your name?'
+         }}
+        
+    def greeting(self, language):
+         if language in self.languages.keys():
+             print(self.languages[language]['greet'])
+     
+    def respond(self, language):
+         if language in self.languages.keys():
+             print(self.languages[language]['respond'])
+
+    def teach_robot(self, robot, language):
+        if language in self.languages.keys():
+            robot.learn(language, self.languages[language]['greet'], self.languages[language]['respond'])
+            
+    def learn(self, language, greeting, response):
+        self.languages.update({language:{'greet':greeting, 'respond':response}})
+        print(f'I just learned to communicate using {language}') 
+            
+zand =  Robot('Zandisiwe')
+us = Robot('Usanda')       
+zand.greeting('Isixhosa')
+us.respond('Isixhosa')
+zand.respond('Isixhosa')
+zand.learn('Isizulu', 'Sawubona, ubuni igama lakho?', 'ngiyaphila, ngihu')
+zand.greeting('Isizulu')
